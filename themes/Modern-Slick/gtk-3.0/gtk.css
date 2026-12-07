@@ -1,0 +1,96 @@
+/* Modern-Slick GTK 3 theme for Slick Greeter.
+ * Installed as a standalone GTK theme; selectors intentionally target the
+ * greeter's .lightdm style class to avoid affecting other GTK applications.
+ */
+@define-color ms_bg #111827;
+@define-color ms_surface #1f2937;
+@define-color ms_surface_alt #273449;
+@define-color ms_text #f3f4f6;
+@define-color ms_muted #a8b3c5;
+@define-color ms_accent #60a5fa;
+@define-color ms_accent_hover #3b82f6;
+@define-color ms_border alpha(#dbeafe, 0.18);
+
+.lightdm {
+  color: @ms_text;
+  font-family: "Cantarell", "Noto Sans", sans-serif;
+  font-size: 11pt;
+  -GtkWidget-focus-line-width: 2;
+  -GtkWidget-focus-padding: 2;
+}
+
+.lightdm menubar,
+.lightdm menu,
+.lightdm .menubar,
+.lightdm .menu {
+  color: @ms_text;
+  background-color: alpha(@ms_bg, 0.88);
+  border: 0;
+}
+.lightdm menubar > menuitem { padding: 7px 12px; }
+.lightdm menubar > menuitem:hover,
+.lightdm menu menuitem:hover {
+  color: white;
+  background-color: @ms_accent_hover;
+}
+.lightdm menu { border: 1px solid @ms_border; }
+.lightdm menu menuitem { padding: 7px 10px; }
+
+.lightdm entry,
+.lightdm .entry,
+.lightdm combobox button,
+.lightdm .button {
+  color: @ms_text;
+  background-color: @ms_surface;
+  background-image: none;
+  border: 1px solid @ms_border;
+  border-radius: 10px;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 32px;
+}
+.lightdm entry { padding: 4px 10px; }
+.lightdm entry:focus,
+.lightdm .entry:focus,
+.lightdm button:focus,
+.lightdm .button:focus {
+  border: 1px solid @ms_accent;
+  box-shadow: 0 0 0 2px alpha(@ms_accent, 0.25);
+}
+.lightdm button:hover,
+.lightdm .button:hover,
+.lightdm combobox button:hover {
+  color: white;
+  background-color: @ms_surface_alt;
+  border-color: alpha(@ms_accent, 0.65);
+}
+.lightdm button:active,
+.lightdm .button:active { background-color: #172235; }
+.lightdm button:disabled,
+.lightdm entry:disabled { color: @ms_muted; }
+
+.lightdm label { color: @ms_text; }
+.lightdm .dim-label,
+.lightdm .secondary { color: @ms_muted; }
+.lightdm selection { color: white; background-color: @ms_accent_hover; }
+.lightdm checkbutton check,
+.lightdm radiobutton radio {
+  background-color: @ms_surface;
+  border: 1px solid @ms_border;
+}
+.lightdm checkbutton check:checked,
+.lightdm radiobutton radio:checked {
+  color: white;
+  background-color: @ms_accent_hover;
+  border-color: @ms_accent;
+}
+.lightdm scrollbar slider {
+  background-color: alpha(@ms_muted, 0.55);
+  border-radius: 8px;
+}
+.lightdm tooltip {
+  color: @ms_text;
+  background-color: @ms_surface;
+  border: 1px solid @ms_border;
+  border-radius: 8px;
+}
